@@ -8,9 +8,8 @@ on:
 env:
   PROJECT_ID: ${{ secrets.GCP_PROJECT_ID }}
   REGION: asia-northeast1
-  GCP_PROJECT: dooh-mp4-generator-498201
   SERVICE: dooh-mp4-generator
-  IMAGE: gcr.io/${{ secrets.GCP_PROJECT_ID }}/dooh-mp4-generator
+  IMAGE: asia-northeast1-docker.pkg.dev/${{ secrets.GCP_PROJECT_ID }}/dooh-mp4-generator/app
 
 jobs:
   deploy:
@@ -31,8 +30,8 @@ jobs:
       - name: Set up Cloud SDK
         uses: google-github-actions/setup-gcloud@v2
 
-      - name: Configure Docker
-        run: gcloud auth configure-docker --quiet
+      - name: Configure Docker for Artifact Registry
+        run: gcloud auth configure-docker asia-northeast1-docker.pkg.dev --quiet
 
       - name: Build and push image
         run: |
